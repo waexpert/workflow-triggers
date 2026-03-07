@@ -1,5 +1,31 @@
-import generateAliasesResolver from 'esm-module-alias';
-import { fileURLToPath } from 'url';
+// import generateAliasesResolver from 'esm-module-alias';
+// import { fileURLToPath } from 'url';
+// import { dirname, join } from 'path';
+
+// const __dirname = dirname(fileURLToPath(import.meta.url));
+
+// const aliases = {
+//   '@/models': join(__dirname, 'src/models'),
+//   '@/controllers': join(__dirname, 'src/controllers'),
+//   '@/helpers': join(__dirname, 'src/helpers'),
+//   '@/middlewares': join(__dirname, 'src/middlewares'),
+//   '@/config': join(__dirname, 'src/config'),
+//   '@/errors': join(__dirname, 'src/errors'),
+//   '@/queues': join(__dirname, 'src/queues'),
+//   '@/workers': join(__dirname, 'src/workers'),
+//   '@/jobs': join(__dirname, 'src/jobs'),
+//   '@/engine': join(__dirname, 'src/engine'),
+//   '@/routes': join(__dirname, 'src/routes'),
+//   '@/serializers': join(__dirname, 'src/serializers'),
+//   '@/factories': join(__dirname, 'test/factories'),
+//   '@/mocks': join(__dirname, 'test/mocks'),
+//   '@/test/workers': join(__dirname, 'test/workers'),
+// };
+
+// export const resolve = generateAliasesResolver(aliases);
+
+
+import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -22,4 +48,15 @@ const aliases = {
   '@/test/workers': join(__dirname, 'test/workers'),
 };
 
-export const resolve = generateAliasesResolver(aliases);
+export async function resolve(specifier, context, nextResolve) {
+  for (const [alias, aliasPath] of Object.entries(aliases)) {
+    if (specifier === alias || specifier.startsWith(alias + '/')) {
+      const relativePart = specifier.slice(alias.length);
+      const resolvedPath = join(aliasPath, relativePart);
+      const resolvedURL = pathToFileURL(resolvedPath).href;
+      return nextResolve(resolvedURL, context);
+    }
+  }
+
+  return nextResolve(specifier, context);
+}

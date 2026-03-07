@@ -10,10 +10,14 @@ const CustomLogo = () => {
   const logoSvgData = config?.logoSvgData;
 
   return (
-    <LogoImage
-      data-test="custom-logo"
-      src={`data:image/svg+xml;utf8,${encodeURIComponent(logoSvgData)}`}
-    />
+    // <LogoImage
+    //   data-test="custom-logo"
+    //   src={`data:image/svg+xml;utf8,${encodeURIComponent(logoSvgData)}`}
+    // />
+
+    <div className="">
+      <p>heelo</p>
+    </div>
   );
 };
 

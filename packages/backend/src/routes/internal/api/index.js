@@ -24,6 +24,7 @@ import foldersRouter from '@/routes/internal/api/v1/folders.js';
 import formsRouter from '@/routes/internal/api/v1/forms.ee.js';
 import mcpServersRouter from '@/routes/internal/api/v1/mcp-servers.ee.js';
 import agentsRouter from '@/routes/internal/api/v1/agents.ee.js';
+import ssoRouter from '@/routes/internal/api/v1/sso.js';
 
 const router = Router();
 
@@ -51,5 +52,6 @@ router.use('/v1/folders', foldersRouter);
 router.use('/v1/forms', formsRouter);
 router.use('/v1/mcp-servers', mcpServersRouter);
 router.use('/v1/agents', agentsRouter);
+router.use('/v1/sso', ssoRouter);
 
 export default router;

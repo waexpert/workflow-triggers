@@ -107,7 +107,7 @@ export default function Flows() {
 
   return (
     <>
-      <Box sx={{ py: 3 }}>
+      <Box sx={{ py: 5 }}>
         <Container>
           <Grid
             container

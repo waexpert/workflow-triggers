@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useNavigate, Link as RouterLink } from 'react-router-dom';
+import { useNavigate, Link as RouterLink, useSearchParams } from 'react-router-dom';
 import Paper from '@mui/material/Paper';
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -12,12 +12,15 @@ import Form from 'components/Form';
 import TextField from 'components/TextField';
 import useFormatMessage from 'hooks/useFormatMessage';
 import useCreateAccessToken from 'hooks/useCreateAccessToken';
+import useSSOExchange from 'hooks/useSSOExchange';
 
 function LoginForm() {
   const isCloud = useCloud();
   const navigate = useNavigate();
   const formatMessage = useFormatMessage();
   const authentication = useAuthentication();
+  const [searchParams] = useSearchParams();
+  const { mutateAsync: exchangeSSO } = useSSOExchange();
   const {
     mutateAsync: createAccessToken,
     isPending: loading,
@@ -30,6 +33,19 @@ function LoginForm() {
       navigate(URLS.DASHBOARD);
     }
   }, [authentication.isAuthenticated]);
+
+  React.useEffect(() => {
+    const ssoToken = searchParams.get('sso');
+    if (!ssoToken) return;
+
+    exchangeSSO({ token: ssoToken })
+      .then(({ data }) => {
+        authentication.updateToken(data.token);
+      })
+      .catch(() => {
+        // SSO failed — let the user log in manually
+      });
+  }, []);
 
   const handleSubmit = async (values) => {
     try {

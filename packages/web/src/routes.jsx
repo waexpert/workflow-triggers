@@ -234,7 +234,7 @@ function Routes() {
         />
       )}
 
-      {!config?.disableNotificationsPage && (
+      {/* {!config?.disableNotificationsPage && (
         <Route
           path={URLS.UPDATES}
           element={
@@ -243,7 +243,7 @@ function Routes() {
             </Layout>
           }
         />
-      )}
+      )} */}
 
       <Route
         path="/"

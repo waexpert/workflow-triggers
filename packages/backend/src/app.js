@@ -58,6 +58,46 @@ app.use(cors(corsOptions));
 configurePassport(app);
 
 app.use('/', router);
+app.get('/sso/auto-login', async (req, res) => {
+  try {
+    // Read the shared cookie Project 1 set
+    const ssoToken = req.cookies.sso_token;
+
+    if (!ssoToken) {
+      return res.redirect('/login?error=no_sso_token');
+    }
+
+    // Verify using shared secret
+    const decoded = jwt.verify(ssoToken, process.env.SSO_SECRET);
+
+    // Find user in Project 2's OWN database by email
+    const result = await db.query(
+      'SELECT * FROM users WHERE email = $1',
+      [decoded.email]
+    );
+
+    if (!result.rows.length) {
+      return res.redirect('/login?error=user_not_found');
+    }
+
+    const user = result.rows[0];
+
+    // Generate Project 2's own token (same way Project 2 normally does it)
+    const token = jwt.sign(
+      { userId: user.id, email: user.email },
+      process.env.JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+
+    // Send token to frontend via a redirect with token in URL fragment
+    // Fragment (#) is never sent to server — safer than query param
+    res.redirect(`/sso/callback#token=${token}`);
+
+  } catch (err) {
+    console.error('SSO Error:', err);
+    res.redirect('/login?error=invalid_token');
+  }
+});
 
 webUIHandler(app);
 

@@ -34,7 +34,7 @@ export default function Applications() {
   }, [navigate]);
 
   return (
-    <Box sx={{ py: 3 }}>
+    <Box sx={{ py: 5 }}>
       <Container>
         <Grid container sx={{ mb: [0, 3] }} columnSpacing={1.5} rowSpacing={3}>
           <Grid container item xs sm alignItems="center" order={{ xs: 0 }}>

@@ -31,13 +31,18 @@ function AppBar(props) {
     setAccountMenuAnchorElement(null);
   };
   return (
-    <MuiAppBar data-test="app-bar">
+    <MuiAppBar data-test="app-bar" style={{
+      backgroundColor:"#ffffff", 
+    height:"6rem"
+    ,boxShadow:"none",
+    // marginBottom:"200px"
+    }}>
       <Container maxWidth={maxWidth} disableGutters>
         <Toolbar>
           <IconButton
             size="large"
             edge="start"
-            color="inherit"
+            color="primary"
             aria-label="open drawer"
             onClick={drawerOpen ? onDrawerClose : onDrawerOpen}
             sx={{ mr: 2 }}
@@ -56,7 +61,7 @@ function AppBar(props) {
 
           <IconButton
             size="large"
-            color="inherit"
+            color="primary"
             onClick={handleAccountMenuOpen}
             aria-controls={accountMenuId}
             aria-label="open profile menu"

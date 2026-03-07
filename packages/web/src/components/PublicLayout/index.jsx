@@ -9,7 +9,13 @@ import Container from 'components/Container';
 function Layout({ children }) {
   return (
     <>
-      <AppBar>
+<AppBar 
+  position="fixed"
+  color="transparent"
+  sx={{
+    backgroundColor: '#fff'
+  }}
+>
         <Container maxWidth="lg" disableGutters>
           <Toolbar>
             <Logo />

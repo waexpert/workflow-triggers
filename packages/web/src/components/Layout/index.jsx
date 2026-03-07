@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import AppsIcon from '@mui/icons-material/Apps';
 import SwapCallsIcon from '@mui/icons-material/SwapCalls';
 import HistoryIcon from '@mui/icons-material/History';
-import NotificationsIcon from '@mui/icons-material/Notifications';
+// import NotificationsIcon from '@mui/icons-material/Notifications';
 import PropTypes from 'prop-types';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import SecurityIcon from '@mui/icons-material/Security';
@@ -73,19 +73,19 @@ const generateDrawerLinks = ({ isEnterprise, isCloud }) =>
   ].filter(Boolean);
 
 const generateDrawerBottomLinks = ({
-  disableNotificationsPage,
+  // disableNotificationsPage,
   notificationBadgeContent = 0,
   additionalDrawerLink,
   additionalDrawerLinkIcon,
   additionalDrawerLinkText,
   formatMessage,
 }) => {
-  const notificationsPageLinkObject = {
-    Icon: NotificationsIcon,
-    primary: formatMessage('settingsDrawer.notifications'),
-    to: URLS.UPDATES,
-    badgeContent: notificationBadgeContent,
-  };
+  // const notificationsPageLinkObject = {
+  //   Icon: NotificationsIcon,
+  //   primary: formatMessage('settingsDrawer.notifications'),
+  //   to: URLS.UPDATES,
+  //   badgeContent: notificationBadgeContent,
+  // };
 
   const hasAdditionalDrawerLink =
     additionalDrawerLink && additionalDrawerLinkText;
@@ -101,9 +101,9 @@ const generateDrawerBottomLinks = ({
 
   const links = [];
 
-  if (!disableNotificationsPage) {
-    links.push(notificationsPageLinkObject);
-  }
+  // if (!disableNotificationsPage) {
+  //   links.push(notificationsPageLinkObject);
+  // }
 
   if (hasAdditionalDrawerLink) {
     links.push(additionalDrawerLinkObject);
@@ -130,7 +130,7 @@ function PublicLayout({ children }) {
   const bottomLinks = React.useMemo(() => {
     return generateDrawerBottomLinks({
       notificationBadgeContent: version.newVersionCount,
-      disableNotificationsPage: config?.disableNotificationsPage,
+      // disableNotificationsPage: config?.disableNotificationsPage,
       additionalDrawerLink: config?.additionalDrawerLink,
       additionalDrawerLinkIcon: config?.additionalDrawerLinkIcon,
       additionalDrawerLinkText: config?.additionalDrawerLinkText,

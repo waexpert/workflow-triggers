@@ -13,7 +13,8 @@ const DefaultLogo = () => {
 
   return (
     <Typography variant="h6" component="h1" data-test="typography-logo" noWrap>
-      <FormattedMessage id="brandText" />
+      {/* <FormattedMessage id="brandText" /> */}
+      <p>Hello</p>
     </Typography>
   );
 };
