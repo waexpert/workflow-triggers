@@ -30,7 +30,7 @@ import Agents from 'pages/Agents/index.ee';
 import McpServer from 'pages/McpServer/index.ee';
 import McpServers from 'pages/McpServers/index.ee';
 import NoResultFound from 'components/NotFound';
-import Notifications from 'pages/Notifications';
+// import Notifications from 'pages/Notifications';
 import PublicLayout from 'components/PublicLayout';
 import ResetPassword from 'pages/ResetPassword/index.ee';
 import settingsRoutes from './settingsRoutes';
@@ -44,7 +44,7 @@ function Routes() {
   const { isAuthenticated } = useAuthentication();
   const { data: configData } = useAutomatischConfig();
 
-  const config = configData?.data;
+  // const config = configData?.data;
 
   const installed = isSuccess
     ? automatischInfo.data.installationCompleted
