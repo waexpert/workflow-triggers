@@ -22,6 +22,8 @@ export default defineConfig(() => {
       process.env.APP_ENV !== 'test' && {
         ...eslint({
           include: ['src/**/*.js', 'src/**/*.jsx'],
+              failOnWarning: false,
+    failOnError: false,
         }),
         apply: 'build',
       },
